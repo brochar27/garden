@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoastLedger — Vault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="vault-page">
+    <div class="mesh-bg"></div>
+
+    <aside class="sidebar">
+      <a href="/" class="brand">
+        <span class="brand-icon">◉</span>
+        <span class="brand-text">Roast<em>Ledger</em></span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="/" class="nav-item">
+          <span class="nav-icon">＋</span> Stock In
+        </a>
+        <a href="/admin.html" class="nav-item active">
+          <span class="nav-icon">▦</span> Vault
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <span id="db-status" class="db-pill">Checking…</span>
+      </div>
+    </aside>
+
+    <div class="layout vault-layout">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">The vault</p>
+          <h1>Your inventory</h1>
+        </div>
+        <div class="topbar-actions">
+          <input type="search" id="search" placeholder="Filter…" class="search-pill" />
+          <a href="/" class="btn-accent">+ Stock in</a>
+          <button id="refresh-btn" class="btn-ghost">↻</button>
+        </div>
+      </header>
+
+      <div class="stats-row">
+        <div class="stat-tile">
+          <span class="stat-num" id="stat-items">—</span>
+          <span class="stat-desc">SKUs</span>
+        </div>
+        <div class="stat-tile accent">
+          <span class="stat-num" id="stat-units">—</span>
+          <span class="stat-desc">Total units</span>
+        </div>
+        <div class="stat-tile warn">
+          <span class="stat-num" id="stat-low">—</span>
+          <span class="stat-desc">Low stock</span>
+        </div>
+        <div class="stat-tile danger">
+          <span class="stat-num" id="stat-out">—</span>
+          <span class="stat-desc">Empty</span>
+        </div>
+      </div>
+
+      <div id="loading" class="state-msg">Loading vault…</div>
+      <div id="error" class="state-msg error-msg hidden"></div>
+      <div id="empty" class="state-msg hidden">
+        <p>Vault is empty.</p>
+        <a href="/" class="btn-accent">Log first item →</a>
+      </div>
+
+      <div id="card-grid" class="card-grid hidden"></div>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

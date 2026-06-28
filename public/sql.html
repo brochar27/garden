@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoastLedger — SQL Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="sql.css" />
+  </head>
+  <body class="vault-page">
+    <div class="mesh-bg"></div>
+
+    <aside class="sidebar">
+      <a href="/" class="brand">
+        <span class="brand-icon">◉</span>
+        <span class="brand-text">Roast<em>Ledger</em></span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="/" class="nav-item"><span class="nav-icon">＋</span> Stock In</a>
+        <a href="/admin.html" class="nav-item"><span class="nav-icon">▦</span> Vault</a>
+        <a href="/sql.html" class="nav-item active"><span class="nav-icon">⌘</span> SQL Lab</a>
+      </nav>
+      <div class="sidebar-footer"><span id="status" class="db-pill">Checking…</span></div>
+    </aside>
+
+    <div class="layout vault-layout sql-layout">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Learn SQL</p>
+          <h1>Click a button. See results.</h1>
+        </div>
+      </header>
+
+      <div class="sql-grid">
+        <section class="sql-buttons">
+          <h2>Read (safe)</h2>
+          <div class="btn-grid">
+            <button class="sql-btn" data-id="1">1 · SELECT *</button>
+            <button class="sql-btn" data-id="2">2 · Columns only</button>
+            <button class="sql-btn" data-id="3">3 · Cold Brew</button>
+            <button class="sql-btn" data-id="4">4 · Low stock</button>
+            <button class="sql-btn" data-id="5">5 · Sort by qty</button>
+            <button class="sql-btn" data-id="6">6 · COUNT</button>
+            <button class="sql-btn" data-id="7">7 · SUM</button>
+          </div>
+
+          <h2>Write (changes data)</h2>
+          <div class="btn-grid">
+            <button class="sql-btn write" data-id="8">8 · INSERT</button>
+            <button class="sql-btn write" data-id="9">9 · UPDATE -3</button>
+            <button class="sql-btn write" data-id="10">10 · DELETE</button>
+            <button class="sql-btn restock" data-id="restock">↺ Restock mocha</button>
+          </div>
+        </section>
+
+        <section class="sql-output">
+          <div class="sql-code-wrap">
+            <span class="sql-code-label">SQL</span>
+            <pre id="sql-display">Click a button to run a query…</pre>
+          </div>
+          <div id="result-area" class="result-area">
+            <p class="result-placeholder">Results appear here</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="sql.js"></script>
+  </body>
+</html>

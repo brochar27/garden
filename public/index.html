@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoastLedger — Stock In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="mesh-bg"></div>
+
+    <aside class="sidebar">
+      <a href="/" class="brand">
+        <span class="brand-icon">◉</span>
+        <span class="brand-text">Roast<em>Ledger</em></span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="/" class="nav-item active">
+          <span class="nav-icon">＋</span> Stock In
+        </a>
+        <a href="/admin.html" class="nav-item">
+          <span class="nav-icon">▦</span> Vault
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="live-dot"></div>
+        MySQL connected
+      </div>
+    </aside>
+
+    <div class="layout">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Inventory intake</p>
+          <h1>Log new stock</h1>
+        </div>
+        <div id="preview-chip" class="preview-chip hidden">
+          <span id="chip-label">—</span>
+          <strong id="chip-qty">0 units</strong>
+        </div>
+      </header>
+
+      <form id="inventory-form" class="bento-form" novalidate>
+        <div class="bento-cell cell-wide">
+          <label for="name">Drink name</label>
+          <input
+            type="text"
+            id="name"
+            placeholder="Midnight Mocha, Citrus Cold Brew…"
+            required
+          />
+        </div>
+
+        <div class="bento-cell">
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option value="">Pick one</option>
+            <option value="Espresso">Espresso</option>
+            <option value="Frappuccino">Frappuccino</option>
+            <option value="Cold Brew">Cold Brew</option>
+            <option value="Tea">Tea</option>
+            <option value="Refreshers">Refreshers</option>
+            <option value="Hot Chocolate">Hot Chocolate</option>
+          </select>
+        </div>
+
+        <div class="bento-cell cell-sizes">
+          <label>Size</label>
+          <div class="pill-group">
+            <label class="pill"><input type="radio" name="size" value="Tall" required /><span>Tall</span></label>
+            <label class="pill"><input type="radio" name="size" value="Grande" /><span>Grande</span></label>
+            <label class="pill"><input type="radio" name="size" value="Venti" /><span>Venti</span></label>
+          </div>
+        </div>
+
+        <div class="bento-cell cell-hero">
+          <label for="quantity">How many units to save?</label>
+          <div class="big-qty">
+            <button type="button" class="qty-ring" data-action="minus">−</button>
+            <input type="number" id="quantity" min="0" max="9999" value="12" required />
+            <button type="button" class="qty-ring" data-action="plus">+</button>
+          </div>
+          <p class="cell-note">Stored permanently in your database</p>
+        </div>
+
+        <div class="bento-cell">
+          <label for="price">Unit price</label>
+          <div class="money-field">
+            <span>$</span>
+            <input type="number" id="price" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="bento-cell cell-submit">
+          <button type="submit" id="submit-btn">
+            <span>Commit to vault</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <aside id="preview" class="live-preview">
+        <div class="preview-inner">
+          <p class="preview-tag">Live preview</p>
+          <div class="preview-content">
+            <p class="preview-empty">Start filling the form…</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
